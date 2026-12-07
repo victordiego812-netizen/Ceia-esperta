@@ -472,6 +472,9 @@
 
 <script>
   (function(){
+    // Endereço do checkout (Kiwify). Único lugar onde o link existe:
+    // para trocar o checkout, altere apenas esta linha.
+    var CHECKOUT_URL = "https://pay.kiwify.com.br/O73iU0p";
     var guests = document.getElementById('guests');
     var out = document.getElementById('guestsOut');
     function fmt(n){ return n.toFixed(2).replace('.', ',').replace(/,?0+$/, function(m){ return m; }); }
@@ -504,6 +507,10 @@
     var buyBtn = document.getElementById('buyBtn');
     var buyMsg = document.getElementById('buyMsg');
     buyBtn.addEventListener('click', function(){
+      if(CHECKOUT_URL){
+        window.open(CHECKOUT_URL, '_blank', 'noopener');
+        return;
+      }
       buyMsg.classList.add('show');
       buyMsg.scrollIntoView({block:'nearest', behavior:'smooth'});
     });
