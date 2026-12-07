@@ -241,7 +241,7 @@ src="https://www.facebook.com/tr?id=1143573648294353&ev=PageView&noscript=1"
         <li><span class="check">✓</span> Planilha com 7 abas: orçamento, compras, preços, rateio e calculadora</li>
       </ul>
       <div class="hero-cta">
-        <a class="btn" href="#oferta">Quero minha ceia organizada</a>
+        <a class="btn js-checkout" href="https://pay.kiwify.com.br/O73iU0p" target="_blank" rel="noopener">Quero minha ceia organizada</a>
         <div class="hero-price">Guia + planilha<b>R$ 24,90</b></div>
       </div>
     </div>
@@ -478,7 +478,7 @@ src="https://www.facebook.com/tr?id=1143573648294353&ev=PageView&noscript=1"
       <details><summary>E se eu tiver algum problema com o acesso?</summary><p>Escreva para <a href="mailto:contato.vibeservice@gmail.com">contato.vibeservice@gmail.com</a>.</p></details>
     </div>
     <div style="text-align:center;margin-top:36px">
-      <a class="btn" href="#oferta">Quero organizar minha ceia — R$ 24,90</a>
+      <a class="btn js-checkout" href="https://pay.kiwify.com.br/O73iU0p" target="_blank" rel="noopener">Quero organizar minha ceia — R$ 24,90</a>
     </div>
   </div>
 </section>
@@ -492,7 +492,7 @@ src="https://www.facebook.com/tr?id=1143573648294353&ev=PageView&noscript=1"
 
 <div class="sticky-cta">
   <div class="sp"><b>R$ 24,90</b><span>Guia + Planilha</span></div>
-  <a class="btn" href="#oferta">Quero a Ceia Esperta</a>
+  <a class="btn js-checkout" href="https://pay.kiwify.com.br/O73iU0p" target="_blank" rel="noopener">Quero a Ceia Esperta</a>
 </div>
 
 <script>
@@ -528,6 +528,14 @@ src="https://www.facebook.com/tr?id=1143573648294353&ev=PageView&noscript=1"
     function onScroll(){ if(window.scrollY > 560){ sticky.classList.add('show'); } else { sticky.classList.remove('show'); } }
     window.addEventListener('scroll', onScroll, {passive:true});
     onScroll();
+
+    document.querySelectorAll('.js-checkout').forEach(function(el){
+      el.addEventListener('click', function(e){
+        e.preventDefault();
+        if(window.fbq){ fbq('track', 'InitiateCheckout', {value: 24.90, currency: 'BRL'}); }
+        if(CHECKOUT_URL){ window.open(CHECKOUT_URL, '_blank', 'noopener'); }
+      });
+    });
 
     var buyBtn = document.getElementById('buyBtn');
     var buyMsg = document.getElementById('buyMsg');
